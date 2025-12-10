@@ -1,0 +1,90 @@
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.quick-action-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.quick-action-label {
+  font-weight: 600;
+}
+
+.quick-action-create {
+  background-color: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.quick-action-create:hover {
+  background-color: #ffedd5;
+}
+
+.quick-action-create .quick-action-icon {
+  color: #ea580c;
+}
+
+.quick-action-create .quick-action-label {
+  color: #c2410c;
+}
+
+.quick-action-capture {
+  background-color: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.quick-action-capture:hover {
+  background-color: #f3e8ff;
+}
+
+.quick-action-capture .quick-action-icon {
+  color: #9333ea;
+}
+
+.quick-action-capture .quick-action-label {
+  color: #7e22ce;
+}
+
+.quick-action-search {
+  background-color: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.quick-action-search:hover {
+  background-color: #ccfbf1;
+}
+
+.quick-action-search .quick-action-icon {
+  color: #0d9488;
+}
+
+.quick-action-search .quick-action-label {
+  color: #0f766e;
+}

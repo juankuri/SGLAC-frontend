@@ -1,0 +1,32 @@
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.status-badge-pending {
+  background-color: var(--color-pending-light);
+  color: #92400e;
+  border-color: var(--color-pending-border);
+}
+
+.status-badge-progress {
+  background-color: var(--color-progress-light);
+  color: #1e40af;
+  border-color: var(--color-progress-border);
+}
+
+.status-badge-completed {
+  background-color: var(--color-completed-light);
+  color: #065f46;
+  border-color: var(--color-completed-border);
+}
+
+.status-badge-sent {
+  background-color: var(--color-sent-light);
+  color: #5b21b6;
+  border-color: var(--color-sent-border);
+}

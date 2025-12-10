@@ -1,0 +1,63 @@
+.order-card {
+  padding: 1rem;
+  background-color: var(--color-gray-50);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-gray-200);
+  transition: background-color 0.2s ease;
+}
+
+.order-card:hover {
+  background-color: var(--color-gray-100);
+}
+
+.order-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.order-card-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.order-card-file-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gray-500);
+}
+
+.order-card-patient-name {
+  font-weight: 600;
+  color: var(--color-gray-800);
+}
+
+.order-card-record-number {
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+}
+
+.order-card-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.order-card-date {
+  font-size: 0.875rem;
+  color: var(--color-gray-600);
+}
+
+.order-card-view-btn {
+  padding: 0.5rem;
+}
+
+.order-card-eye-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gray-600);
+}

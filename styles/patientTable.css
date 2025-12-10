@@ -1,0 +1,254 @@
+.patient-table-container {
+  background-color: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-gray-200);
+  overflow: hidden;
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.patient-table thead {
+  background: linear-gradient(to right, var(--color-background-soft), #c7eed9);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.patient-table th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.patient-table tbody tr {
+  border-bottom: 1px solid var(--color-gray-200);
+  transition: background-color 0.2s ease;
+}
+
+.patient-table tbody tr:hover {
+  background-color: var(--color-gray-50);
+}
+
+.patient-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.patient-table td {
+  padding: 1rem 1.5rem;
+  vertical-align: middle;
+}
+
+/* Expediente Cell */
+.expediente-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.expediente-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gray-500);
+}
+
+.expediente-number {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+}
+
+/* Patient Info */
+.patient-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.patient-name {
+  font-weight: 700;
+  color: var(--color-text-dark);
+  font-size: 0.875rem;
+}
+
+.patient-location {
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+}
+
+/* Age & Sex Cell */
+.age-sex-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.patient-age {
+  font-weight: 600;
+  color: var(--color-text-dark);
+  font-size: 0.875rem;
+}
+
+.sex-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.sex-badge.masculino {
+  background-color: var(--color-progress-light);
+  color: var(--color-progress);
+}
+
+.sex-badge.femenino {
+  background-color: #fce7f3;
+  color: #ec4899;
+}
+
+/* Contact Cell */
+.contact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-medium);
+}
+
+.contact-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--color-gray-500);
+  flex-shrink: 0;
+}
+
+/* Visit Cell */
+.visit-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.visit-date {
+  font-size: 0.875rem;
+  color: var(--color-text-dark);
+}
+
+.visit-time {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.no-visits {
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+}
+
+/* Orders Badge */
+.orders-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: #f3e8ff;
+  color: #8b5cf6;
+  font-weight: 700;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.action-btn-view {
+  background-color: var(--color-progress-light);
+  color: var(--color-progress);
+}
+
+.action-btn-view:hover {
+  background-color: #bfdbfe;
+}
+
+.action-btn-edit {
+  background-color: var(--color-completed-light);
+  color: var(--color-completed);
+}
+
+.action-btn-edit:hover {
+  background-color: #a7f3d0;
+}
+
+/* Empty State */
+.patient-table-empty {
+  background-color: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-gray-200);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-gray-300);
+  margin: 0 auto 1rem;
+}
+
+.empty-title {
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.5rem;
+}
+
+.empty-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .patient-table-container {
+    overflow-x: auto;
+  }
+  
+  .patient-table {
+    min-width: 800px;
+  }
+}

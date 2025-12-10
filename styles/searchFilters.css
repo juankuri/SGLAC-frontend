@@ -1,0 +1,123 @@
+.recent-orders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.recent-orders-view-all {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.recent-orders-view-all:hover {
+  color: var(--color-primary-light);
+}
+
+.recent-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.search-filters-container {
+  background-color: white;
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-gray-200);
+}
+
+.search-filters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .search-filters-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+/* Search Input */
+.search-input-wrapper {
+  width: 100%;
+}
+
+.input-icon {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon-svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gray-500);
+}
+
+.input-icon .input {
+  padding-left: 3rem;
+}
+
+/* Filter Select */
+.filter-select-wrapper {
+  width: 100%;
+}
+
+.select-icon-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-icon-left {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gray-500);
+  pointer-events: none;
+}
+
+.select-icon-right {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-gray-500);
+  pointer-events: none;
+}
+
+.select-icon-wrapper .select {
+  padding-left: 3rem;
+  padding-right: 3rem;
+  appearance: none;
+}
+
+/* New Patient Button */
+.new-patient-btn-wrapper {
+  width: 100%;
+}
+
+.btn-new-patient {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-icon-svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
