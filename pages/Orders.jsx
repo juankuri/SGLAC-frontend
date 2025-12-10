@@ -1,15 +1,20 @@
-import React, { useState } from "react";
-import { Plus, Users, TestTube, Edit, Eye, FileText } from "lucide-react";
-import StatusBadge from "../components/StatusBadge";
-import SearchFilters from "../components/SearchFilters";
-import { filterOrders } from "../services/orderService";
-import "../styles/orders.css";
+import React, { useState } from 'react';
+import { Plus, FileText, Calendar, User } from 'lucide-react';
+import StatusBadge from '../components/StatusBadge';
+import SearchFilters from '../components/SearchFilters';
+import { filterOrders } from '../services/orderService';
+import '../styles/orders.css';
 
 const Orders = ({ ordenes, setSelectedOrder, setActiveView }) => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterStatus, setFilterStatus] = useState("ALL");
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterStatus, setFilterStatus] = useState('ALL');
 
   const filteredOrders = filterOrders(ordenes, searchTerm, filterStatus);
+
+  const handleOrderClick = (order) => {
+    setSelectedOrder(order);
+    setActiveView('capture');
+  };
 
   return (
     <div className="space-y-6">
@@ -30,88 +35,57 @@ const Orders = ({ ordenes, setSelectedOrder, setActiveView }) => {
         setFilterStatus={setFilterStatus}
       />
 
-      {/* Orders List */}
-      <div className="space-y-4">
-        {filteredOrders.map((order) => (
-          <div key={order.id} className="order-detail-card">
-            <div className="order-detail-header">
-              <div className="order-detail-title-section">
-                <div className="order-detail-title-row">
-                  <h3 className="order-detail-title">
-                    Orden #{order.id.toString().padStart(5, "0")}
-                  </h3>
-                  <StatusBadge status={order.estado_orden} />
+      {/* Orders Grid */}
+      <div className="orders-grid">
+        {filteredOrders.map(order => (
+          <div
+            key={order.id}
+            onClick={() => handleOrderClick(order)}
+            className="order-card"
+          >
+            {/* Header */}
+            <div className="order-card-header">
+              <div className="order-card-title-row">
+                <FileText className="order-card-icon" />
+                <h3 className="order-card-title">
+                  Orden #{order.id.toString().padStart(5, '0')}
+                </h3>
+              </div>
+              <StatusBadge status={order.estado_orden} />
+            </div>
+
+            {/* Patient Info */}
+            <div className="order-card-section">
+              <div className="order-card-info-row">
+                <User className="info-icon-small" />
+                <div>
+                  <p className="order-card-label">Paciente</p>
+                  <p className="order-card-value">
+                    {order.paciente.nombre} {order.paciente.apellido}
+                  </p>
                 </div>
+              </div>
 
-                <div className="order-detail-grid">
-                  <div className="order-detail-info-item">
-                    <Users className="info-icon" />
-                    <div>
-                      <p className="info-label">Paciente</p>
-                      <p className="info-value">
-                        {order.paciente.nombre} {order.paciente.apellido}
-                      </p>
-                      <p className="info-subtext">
-                        {order.paciente.numero_expediente}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="info-label">Laboratorista</p>
-                    <p className="info-value">
-                      {order.laboratorista.nombre_empleado}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="info-label">Fecha</p>
-                    <p className="info-value">{order.fecha}</p>
-                  </div>
-
-                  {order.observaciones && (
-                    <div>
-                      <p className="info-label">Observaciones</p>
-                      <p className="info-text">{order.observaciones}</p>
-                    </div>
-                  )}
+              <div className="order-card-info-row">
+                <Calendar className="info-icon-small" />
+                <div>
+                  <p className="order-card-label">Fecha</p>
+                  <p className="order-card-value">{order.fecha}</p>
                 </div>
               </div>
             </div>
 
-            {/* Studies */}
-            <div className="order-studies-section">
-              <p className="order-studies-title">Estudios Solicitados:</p>
-              <div className="order-studies-grid">
-                {order.estudios.map((study) => (
-                  <div key={study.id} className="study-item">
-                    <TestTube className="study-icon" />
-                    <div>
-                      <p className="study-name">{study.nombre}</p>
-                      <p className="study-description">{study.descripcion}</p>
-                    </div>
-                  </div>
-                ))}
+            {/* Studies Count */}
+            <div className="order-card-footer">
+              <div className="studies-count">
+                <span className="studies-count-badge">
+                  {order.estudios.length}
+                </span>
+                <span className="studies-count-label">
+                  {order.estudios.length === 1 ? 'Estudio' : 'Estudios'}
+                </span>
               </div>
-            </div>
-
-            {/* Actions */}
-            <div className="order-actions">
-              <button
-                onClick={() => {
-                  setSelectedOrder(order);
-                  setActiveView("capture");
-                }}
-                className="btn btn-secondary"
-              >
-                <Edit className="btn-icon-size" />
-                Capturar Resultados
-              </button>
-
-              <button className="btn btn-gray">
-                <Eye className="btn-icon-size" />
-                Ver Detalles
-              </button>
+              <span className="order-card-link">Ver detalles →</span>
             </div>
           </div>
         ))}

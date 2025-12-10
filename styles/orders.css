@@ -2,14 +2,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .page-title {
-  font-size: 1.5rem;
+  font-size: 1.875rem;
   font-weight: 700;
-  color: var(--color-gray-800);
+  color: var(--color-text-dark);
 }
 
 .btn-icon-size {
@@ -17,155 +16,148 @@
   height: 1.25rem;
 }
 
-.order-detail-card {
+/* Orders Grid */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .orders-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Order Card */
+.order-card {
   background-color: white;
   border-radius: var(--border-radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-md);
-  border: 1px solid var(--color-gray-200);
-  transition: box-shadow 0.2s ease;
+  border: 2px solid var(--color-gray-200);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.order-detail-card:hover {
+.order-card:hover {
+  border-color: var(--color-primary);
   box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
-.order-detail-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-.order-detail-title-section {
-  flex: 1;
-}
-
-.order-detail-title-row {
+.order-card-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
   margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-gray-200);
 }
 
-.order-detail-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-gray-800);
-}
-
-.order-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-@media (min-width: 768px) {
-  .order-detail-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.order-detail-info-item {
+.order-card-title-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.info-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-gray-500);
+.order-card-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-primary);
 }
 
-.info-label {
-  font-size: 0.875rem;
-  color: var(--color-gray-500);
+.order-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
 }
 
-.info-value {
-  font-weight: 600;
-  color: var(--color-gray-800);
+/* Card Section */
+.order-card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
-.info-subtext {
-  font-size: 0.875rem;
-  color: var(--color-gray-600);
-}
-
-.info-text {
-  color: var(--color-gray-700);
-}
-
-.order-studies-section {
-  border-top: 1px solid var(--color-gray-200);
-  padding-top: 1rem;
-  margin-top: 1rem;
-}
-
-.order-studies-title {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-gray-700);
-  margin-bottom: 0.75rem;
-}
-
-.order-studies-grid {
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+.order-card-info-row {
+  display: flex;
+  align-items: flex-start;
   gap: 0.75rem;
 }
 
-@media (min-width: 768px) {
-  .order-studies-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.info-icon-small {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-gray-500);
+  margin-top: 0.125rem;
+  flex-shrink: 0;
 }
 
-.study-item {
+.order-card-label {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.125rem;
+}
+
+.order-card-value {
+  font-size: 0.9375rem;
+  color: var(--color-text-dark);
+  font-weight: 600;
+}
+
+/* Card Footer */
+.order-card-footer {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  background-color: var(--color-progress-light);
-  border: 1px solid var(--color-progress-border);
-  border-radius: var(--border-radius);
-}
-
-.study-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-progress);
-}
-
-.study-name {
-  font-weight: 600;
-  color: var(--color-gray-800);
-}
-
-.study-description {
-  font-size: 0.875rem;
-  color: var(--color-gray-600);
-}
-
-.order-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  justify-content: space-between;
   padding-top: 1rem;
   border-top: 1px solid var(--color-gray-200);
-  flex-wrap: wrap;
 }
 
+.studies-count {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.studies-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--color-background-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+  border-radius: 50%;
+  font-size: 0.875rem;
+}
+
+.studies-count-label {
+  font-size: 0.875rem;
+  color: var(--color-text-medium);
+  font-weight: 500;
+}
+
+.order-card-link {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Empty State */
 .empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
   background-color: white;
   border-radius: var(--border-radius-lg);
-  padding: 3rem;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--color-gray-200);
-  text-align: center;
+  border: 2px solid var(--color-gray-200);
 }
 
 .empty-state-icon {
@@ -176,6 +168,6 @@
 }
 
 .empty-state-text {
-  color: var(--color-gray-500);
   font-size: 1.125rem;
+  color: var(--color-text-light);
 }
