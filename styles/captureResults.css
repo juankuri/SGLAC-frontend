@@ -42,63 +42,115 @@
   font-weight: 500;
 }
 
-/* Section Title */
-.section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
-  margin-bottom: 1.5rem;
-}
-
-/* Current Results List */
-.current-results-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Result Card */
-.result-card {
-  background-color: var(--color-gray-50);
-  border: 2px solid var(--color-gray-200);
-  border-radius: var(--border-radius);
-  padding: 1.5rem;
-  transition: border-color 0.2s ease;
-}
-
-.result-card:hover {
-  border-color: var(--color-primary);
-}
-
-.result-card-header {
+/* Section Header */
+.section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-gray-300);
 }
 
-.result-card-title-section {
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+.validation-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.validation-count {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-background-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+}
+
+/* Results Accordion */
+.results-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Accordion Item */
+.accordion-item {
+  background-color: white;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.accordion-item:hover {
+  border-color: var(--color-gray-300);
+}
+
+.accordion-item.expanded {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Accordion Header */
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background-color: white;
+  transition: background-color 0.2s ease;
+}
+
+.accordion-header:hover {
+  background-color: var(--color-gray-50);
+}
+
+.accordion-item.expanded .accordion-header {
+  background-color: var(--color-background-soft);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.accordion-header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.accordion-title-section {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
 .result-parameter {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-text-dark);
 }
 
 /* Result Badges */
 .result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   padding: 0.375rem 0.875rem;
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.badge-icon {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .result-validated {
@@ -113,115 +165,184 @@
   border: 1px solid var(--color-pending-border);
 }
 
-/* Edit Button */
-.btn-icon-edit {
-  padding: 0.5rem;
-  background-color: var(--color-primary-light);
-  opacity: 0.1;
-  border: none;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: all 0.2s ease;
+/* Accordion Info Row */
+.accordion-info-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
 
-.btn-icon-edit:hover {
-  opacity: 1;
+@media (max-width: 768px) {
+  .accordion-info-row {
+    gap: 1rem;
+  }
+}
+
+.info-compact {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.info-compact-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+}
+
+.info-compact-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+/* Status Compact */
+.status-compact {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--border-radius);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-normal {
+  background-color: var(--color-completed-light);
+  color: var(--color-completed);
+}
+
+.status-abnormal {
+  background-color: var(--color-validation-light);
+  color: var(--color-validation);
+}
+
+.status-empty {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-500);
+}
+
+/* Accordion Toggle Button */
+.accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease;
+}
+
+.accordion-toggle:hover {
   background-color: var(--color-background-soft);
 }
 
-.edit-icon {
-  width: 1.125rem;
-  height: 1.125rem;
-  color: var(--color-primary);
+.toggle-icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-/* Result Card Content */
-.result-card-content {
+/* Accordion Body */
+.accordion-body {
+  padding: 1.5rem;
+  background-color: var(--color-gray-50);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+.accordion-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.result-info-grid {
+/* Form Row */
+.form-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
 }
 
 @media (max-width: 768px) {
-  .result-info-grid {
+  .form-row {
     grid-template-columns: 1fr;
   }
 }
 
-.result-info-item {
+.form-field {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.result-label {
-  font-size: 0.75rem;
+/* Input with Unit */
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-with-unit .input {
+  flex: 1;
+}
+
+.unit-display {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-medium);
+  white-space: nowrap;
+}
+
+/* Range Display */
+.range-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-small {
+  flex: 1;
+  min-width: 0;
+}
+
+.range-separator {
   font-weight: 700;
   color: var(--color-text-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
-.result-input {
-  padding: 0.625rem 0.875rem;
-  font-size: 1rem;
-  font-weight: 600;
+.input-readonly {
+  background-color: #f4f4f4;
+  cursor: not-allowed;
+  color: #555;
 }
 
-.result-unit {
-  font-size: 0.875rem;
-  color: var(--color-text-light);
-  margin-top: -0.25rem;
-}
-
-.result-value-static {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-text-dark);
-  padding: 0.625rem 0;
-}
-
-/* Result Status */
-.result-status {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 0.875rem;
-  border-radius: var(--border-radius);
-  font-size: 0.875rem;
-  font-weight: 600;
-  width: fit-content;
-}
-
-.result-normal {
-  background-color: var(--color-completed-light);
-  color: var(--color-completed);
-}
-
-.result-abnormal {
-  background-color: var(--color-validation-light);
-  color: var(--color-validation);
-}
-
-.result-empty {
-  background-color: var(--color-gray-200);
-  color: var(--color-gray-500);
-}
-
-/* Notes Section */
-.result-notes-section {
+/* Accordion Actions */
+.accordion-actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-gray-200);
 }
 
-.result-textarea {
-  resize: none;
+.btn-small {
+  padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
 }
 
@@ -357,12 +478,6 @@
   gap: 1rem;
 }
 
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
 .label-icon {
   width: 1rem;
   height: 1rem;
@@ -375,22 +490,43 @@
   align-items: flex-start;
   gap: 0.75rem;
   padding: 1rem;
-  background-color: #fef3c7;
-  border: 1px solid #fcd34d;
+  background-color: #dbeafe;
+  border: 1px solid #93c5fd;
   border-radius: var(--border-radius);
 }
 
 .note-icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #f59e0b;
+  color: #3b82f6;
   flex-shrink: 0;
   margin-top: 0.125rem;
 }
 
 .note-text {
   font-size: 0.875rem;
-  color: #92400e;
+  color: #1e40af;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.note-text-small {
+  font-size: 0.8125rem;
+  color: #1e40af;
+  margin-top: 0.5rem;
+}
+
+.note-list {
+  list-style: disc;
+  margin-left: 1.25rem;
+  color: #1e40af;
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.note-list li {
+  margin-bottom: 0.25rem;
 }
 
 .modal-footer {
