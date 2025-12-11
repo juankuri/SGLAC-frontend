@@ -35,7 +35,7 @@ const PatientSearchFilters = ({
               onChange={(e) => setFilterSex(e.target.value)}
               className="select"
             >
-              <option value="ALL">Todos los sexos</option>
+              <option value="ALL">Todos</option>
               <option value="MASCULINO">Masculino</option>
               <option value="FEMENINO">Femenino</option>
             </select>

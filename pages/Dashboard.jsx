@@ -10,11 +10,11 @@ const Dashboard = ({ ordenes, resultados, setActiveView, setSelectedOrder }) => 
   const stats = getOrderStats(ordenes, resultados);
 
   const statCards = [
-    { title: 'Pendientes', value: stats.pending, icon: Clock, variant: 'pending' },
+    { title: 'Por Validar', value: stats.pendingValidation, icon: AlertCircle, variant: 'validation' },
     { title: 'En Proceso', value: stats.inProgress, icon: TestTube, variant: 'progress' },
-    { title: 'Completadas', value: stats.completed, icon: CheckCircle, variant: 'completed' },
-    { title: 'Enviadas', value: stats.sent, icon: Send, variant: 'sent' },
-    { title: 'Por Validar', value: stats.pendingValidation, icon: AlertCircle, variant: 'validation' }
+    { title: 'Pendientes', value: stats.pending, icon: Clock, variant: 'pending' },
+    // { title: 'Completadas', value: stats.completed, icon: CheckCircle, variant: 'completed' },
+    // { title: 'Enviadas', value: stats.sent, icon: Send, variant: 'sent' },
   ];
 
   return (

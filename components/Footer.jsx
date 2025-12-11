@@ -9,10 +9,6 @@ const Footer = () => {
           <p className="footer-text">
             © 2024 LabSystem Pro - Sistema de Gestión de Laboratorio Clínico
           </p>
-          <div className="footer-status">
-            <span className="status-indicator"></span>
-            <span className="status-text">Sistema Activo</span>
-          </div>
         </div>
       </div>
     </footer>

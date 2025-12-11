@@ -5,13 +5,13 @@ import '../styles/quickActions.css';
 const QuickActions = ({ setActiveView }) => {
   const actions = [
     { icon: Plus, label: 'Crear Orden', variant: 'create', view: 'orders' },
-    { icon: Edit, label: 'Capturar Resultado', variant: 'capture', view: 'capture' },
+    // { icon: Edit, label: 'Capturar Resultado', variant: 'capture', view: 'capture' },
     { icon: Search, label: 'Buscar Paciente', variant: 'search', view: 'orders' }
   ];
 
   return (
-    <div className="card">
-      <h3 className="card-title">Accesos Rápidos</h3>
+    <div className="quick-actions-cardd">
+      {/* <h3 className="card-title">Accesos Rápidos</h3> */}
       <div className="quick-actions-grid">
         {actions.map(action => (
           <button

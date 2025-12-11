@@ -13,7 +13,7 @@ const OrderCard = ({ order, onClick }) => {
             <p className="order-card-patient-name">
               {order.paciente.nombre} {order.paciente.apellido}
             </p>
-            <p className="order-card-record-number">{order.paciente.numero_expediente}</p>
+            <p className="order-card-record-number mt-2">Orden #{order.id.toString().padStart(5, '0')}</p>
           </div>
         </div>
         <div className="order-card-right">

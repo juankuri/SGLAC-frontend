@@ -107,6 +107,14 @@
   appearance: none;
 }
 
+.input-icon svg {
+  margin-right: 0.5rem;
+}
+
+.input-icon .select {
+  padding-left: 2.5rem;
+}
+
 /* New Patient Button */
 .new-patient-btn-wrapper {
   width: 100%;

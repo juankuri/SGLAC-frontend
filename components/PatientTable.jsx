@@ -25,8 +25,6 @@ const PatientTable = ({ patients, onViewPatient, onEditPatient }) => {
             <th>Paciente</th>
             <th>Edad / Sexo</th>
             <th>Contacto</th>
-            <th>Última Visita</th>
-            <th>Órdenes</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -74,23 +72,6 @@ const PatientTable = ({ patients, onViewPatient, onEditPatient }) => {
                     <Phone className="contact-icon" />
                     <span>{patient.phoneNumber}</span>
                   </div>
-                </div>
-              </td>
-              
-              <td>
-                {patient.ultimaVisita ? (
-                  <div className="visit-cell">
-                    <p className="visit-date">{formatDate(patient.ultimaVisita)}</p>
-                    <p className="visit-time">{formatTime(patient.ultimaVisita)}</p>
-                  </div>
-                ) : (
-                  <span className="no-visits">Sin visitas</span>
-                )}
-              </td>
-              
-              <td>
-                <div className="orders-badge">
-                  {patient.ordenesTotal}
                 </div>
               </td>
               

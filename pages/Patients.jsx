@@ -88,9 +88,9 @@ const Patients = ({ pacientes, setPacientes }) => {
           />
 
           {/* Stats Section */}
-          <div className="stats-card">
+          {/* <div className="stats-card">
             <PatientStats stats={stats} />
-          </div>
+          </div> */}
 
           {/* Patient Table */}
           <PatientTable
