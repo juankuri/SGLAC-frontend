@@ -1,8 +1,22 @@
-import React from 'react';
-import { TestTube } from 'lucide-react';
-import '../styles/header.css';
+import React from "react";
+import { TestTube } from "lucide-react";
+import "../styles/header.css";
 
-const Header = () => {
+const Header = ({ user } = {}) => {
+  const names = user?.names || "";
+  const initials = names
+    .split(" ")
+    .map((n) => n[0] || "")
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+    console.log("Header user:", user);
+
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
   return (
     <header className="header">
       <div className="header-container">
@@ -17,12 +31,10 @@ const Header = () => {
         </div>
         <div className="header-right">
           <div className="header-user-info">
-            <p className="header-user-name">Dr. García</p>
+            <p className="header-user-name">{capitalizeFirstLetter(names)}</p>
             <p className="header-user-role">Laboratorista</p>
           </div>
-          <div className="header-user-avatar">
-            DG
-          </div>
+          <div className="header-user-avatar">{initials}</div>
         </div>
       </div>
     </header>
