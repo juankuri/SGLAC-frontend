@@ -11,27 +11,30 @@
   --color-text-medium: #4a5568;
   --color-text-light: #718096;
   --color-text-white: #ffffff;
+    /* Pendiente - Tono amarillo mostaza/dorado suave */
+  --color-pending: #f6a700;
+  --color-pending-light: #fed353;
+  --color-pending-border: #f6a700;
   
-  /* Status Colors */
-  --color-pending: #f59e0b;
-  --color-pending-light: #fef3c7;
-  --color-pending-border: #fcd34d;
+  /* En Proceso - Verde oliva medio (similar a #588100) */
+  --color-progress: #588100;
+  --color-progress-light: #8db600;
+  --color-progress-border: #588100;
   
-  --color-progress: #3b82f6;
-  --color-progress-light: #dbeafe;
-  --color-progress-border: #93c5fd;
+  /* Completada - Verde oscuro natural (similar a #255000) */
+  --color-completed: #255000;
+  --color-completed-light: #588100;
+  --color-completed-border: #255000;
   
-  --color-completed: #10b981;
-  --color-completed-light: #d1fae5;
-  --color-completed-border: #6ee7b7;
+  /* Enviada - Naranja cálido natural */
+  --color-sent: #f6a700;
+  --color-sent-light: #fed353;
+  --color-sent-border: #f6a700;
   
-  --color-sent: #8b5cf6;
-  --color-sent-light: #ede9fe;
-  --color-sent-border: #c4b5fd;
-  
-  --color-validation: #ef4444;
-  --color-validation-light: #fee2e2;
-  --color-validation-border: #fca5a5;
+  /* Por Validar - Mantener rojo pero más suave */
+  --color-validation: #d97706;
+  --color-validation-light: #fed353;
+  --color-validation-border: #f6a700;
   
   /* Neutral Colors */
   --color-gray-50: #f9fafb;

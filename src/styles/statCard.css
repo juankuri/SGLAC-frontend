@@ -40,14 +40,13 @@
   opacity: 0.8;
 }
 
-/* Stat Card Variants */
 .stat-card-pending {
-  background: linear-gradient(to bottom right, var(--color-pending-light), #fef3c7);
+  background: linear-gradient(to bottom right, #fed353, #fed353);
   border-color: var(--color-pending-border);
 }
 
 .stat-card-pending .stat-card-title {
-  color: #b45309;
+  color: #92400e;
 }
 
 .stat-card-pending .stat-card-value {
@@ -59,16 +58,16 @@
 }
 
 .stat-card-progress {
-  background: linear-gradient(to bottom right, var(--color-progress-light), #dbeafe);
+  background: linear-gradient(to bottom right, #8db600, #8db600);
   border-color: var(--color-progress-border);
 }
 
 .stat-card-progress .stat-card-title {
-  color: #1e40af;
+  color: #3f5c00;
 }
 
 .stat-card-progress .stat-card-value {
-  color: #1e3a8a;
+  color: #2d4200;
 }
 
 .stat-card-progress .stat-card-icon {
@@ -76,16 +75,16 @@
 }
 
 .stat-card-completed {
-  background: linear-gradient(to bottom right, var(--color-completed-light), #d1fae5);
+  background: linear-gradient(to bottom right, #588100, #588100);
   border-color: var(--color-completed-border);
 }
 
 .stat-card-completed .stat-card-title {
-  color: #047857;
+  color: #1a2900;
 }
 
 .stat-card-completed .stat-card-value {
-  color: #065f46;
+  color: #0f1a00;
 }
 
 .stat-card-completed .stat-card-icon {
@@ -93,16 +92,16 @@
 }
 
 .stat-card-sent {
-  background: linear-gradient(to bottom right, var(--color-sent-light), #ede9fe);
+  background: linear-gradient(to bottom right, #fed353, #fed353);
   border-color: var(--color-sent-border);
 }
 
 .stat-card-sent .stat-card-title {
-  color: #6d28d9;
+  color: #92400e;
 }
 
 .stat-card-sent .stat-card-value {
-  color: #5b21b6;
+  color: #78350f;
 }
 
 .stat-card-sent .stat-card-icon {
@@ -110,19 +109,18 @@
 }
 
 .stat-card-validation {
-  background: linear-gradient(to bottom right, var(--color-validation-light), #fee2e2);
+  background: linear-gradient(to bottom right, #fed353, #fed353);
   border-color: var(--color-validation-border);
 }
 
 .stat-card-validation .stat-card-title {
-  color: #b91c1c;
+  color: #92400e;
 }
 
 .stat-card-validation .stat-card-value {
-  color: #7f1d1d;
+  color: #78350f;
 }
 
 .stat-card-validation .stat-card-icon {
   color: var(--color-validation);
 }
-
