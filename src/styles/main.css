@@ -2,40 +2,40 @@
 :root {
   /* Sage Colors */
   --color-primary: #309153;
-  --color-primary-light: #1FAF6D;
-  --color-secondary: #59C881;
-  --color-background-soft: #DDF4E5;
-  
+  --color-primary-light: #1faf6d;
+  --color-secondary: #59c881;
+  --color-background-soft: #ddf4e5;
+
   /* Text Colors */
   --color-text-dark: #1a1a1a;
   --color-text-medium: #4a5568;
   --color-text-light: #718096;
   --color-text-white: #ffffff;
-    /* Pendiente - Tono amarillo mostaza/dorado suave */
+  /* Pendiente - Tono amarillo mostaza/dorado suave */
   --color-pending: #f6a700;
   --color-pending-light: #fed353;
   --color-pending-border: #f6a700;
-  
+
   /* En Proceso - Verde oliva medio (similar a #588100) */
   --color-progress: #588100;
   --color-progress-light: #8db600;
   --color-progress-border: #588100;
-  
+
   /* Completada - Verde oscuro natural (similar a #255000) */
   --color-completed: #255000;
   --color-completed-light: #588100;
   --color-completed-border: #255000;
-  
+
   /* Enviada - Naranja cálido natural */
   --color-sent: #f6a700;
   --color-sent-light: #fed353;
   --color-sent-border: #f6a700;
-  
+
   /* Por Validar - Mantener rojo pero más suave */
   --color-validation: #d97706;
   --color-validation-light: #fed353;
   --color-validation-border: #f6a700;
-  
+
   /* Neutral Colors */
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
@@ -45,7 +45,7 @@
   --color-gray-600: #4b5563;
   --color-gray-700: #374151;
   --color-gray-800: #1f2937;
-  
+
   /* Borders & Shadows */
   --border-radius: 0.75rem;
   --border-radius-lg: 1rem;
@@ -62,12 +62,15 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Ubuntu",
+    "Cantarell", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(to bottom right, var(--color-gray-50), var(--color-gray-100));
+  background: linear-gradient(
+    to bottom right,
+    var(--color-gray-50),
+    var(--color-gray-100)
+  );
   min-height: 100vh;
 }
 
@@ -278,7 +281,7 @@ body {
   .md\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
+
   .md\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

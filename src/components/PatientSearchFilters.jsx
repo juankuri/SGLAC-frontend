@@ -44,10 +44,10 @@ const PatientSearchFilters = ({
 
         {/* New Patient Button */}
         <div className="new-patient-btn-wrapper">
-          <button onClick={onNewPatient} className="btn btn-primary btn-new-patient">
+          {/* <button onClick={onNewPatient} className="btn btn-primary btn-new-patient">
             <Plus className="btn-icon-svg" />
             Nuevo Paciente
-          </button>
+          </button> */}
         </div>
       </div>
     </div>

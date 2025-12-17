@@ -1,10 +1,21 @@
-import React from 'react';
-import { FileText, Mail, Phone, Eye, Edit, User } from 'lucide-react';
-import { calculateAge, formatDate, formatTime } from '../services/patientService';
-import '../styles/patientTable.css';
+import React from "react";
+import { FileText, Mail, Phone, Eye, Edit, User } from "lucide-react";
+import { calculateAge } from "../services/patientService";
+import "../styles/patientTable.css";
 
-const PatientTable = ({ patients, onViewPatient, onEditPatient }) => {
-  if (patients.length === 0) {
+const PatientTable = ({
+  patients,
+  onViewPatient,
+  onEditPatient,
+  onViewDetails,
+  onEdit,
+  onDelete,
+}) => {
+  const handleView = onViewPatient || onViewDetails;
+  const handleEdit = onEditPatient || onEdit;
+  const handleDelete = onDelete;
+
+  if (!patients || patients.length === 0) {
     return (
       <div className="patient-table-empty">
         <User className="empty-icon" />
@@ -29,63 +40,79 @@ const PatientTable = ({ patients, onViewPatient, onEditPatient }) => {
           </tr>
         </thead>
         <tbody>
-          {patients.map((patient) => (
-            <tr key={patient.id}>
+          {patients.map((p) => (
+            <tr key={p.id}>
               <td>
                 <div className="expediente-cell">
                   <FileText className="expediente-icon" />
                   <span className="expediente-number">
-                    {patient.numeroExpediente}
+                    {p.recordNumber ||
+                      p.numeroExpediente ||
+                      p.numero_expediente ||
+                      p.numeroExpediente}
                   </span>
                 </div>
               </td>
-              
               <td>
                 <div className="patient-info">
                   <p className="patient-name">
-                    {patient.nombres} {patient.primerApellido} {patient.segundoApellido}
+                    {(p.user && (p.user.names || p.user.names)) ||
+                      p.nombres ||
+                      `${p.primerApellido || ""} ${p.segundoApellido || ""}`}
                   </p>
                   <p className="patient-location">
-                    {patient.ciudad}, {patient.estado}
+                    {(p.user && (p.user.address?.city || "-")) ||
+                      p.ciudad ||
+                      "-"}
+                    ,{" "}
+                    {(p.user && (p.user.address?.state || "-")) ||
+                      p.estado ||
+                      "-"}
                   </p>
                 </div>
               </td>
-              
               <td>
                 <div className="age-sex-cell">
                   <p className="patient-age">
-                    {calculateAge(patient.fechaNacimiento)} años
+                    {calculateAge(p.user?.dateOfBirth || p.fechaNacimiento)}{" "}
+                    años
                   </p>
-                  <span className={`sex-badge ${patient.sexo.toLowerCase()}`}>
-                    {patient.sexo === 'MASCULINO' ? '♂ Masculino' : '♀ Femenino'}
+                  <span
+                    className={`sex-badge ${(
+                      p.user?.sex ||
+                      p.sexo ||
+                      ""
+                    ).toLowerCase()}`}
+                  >
+                    {(p.user?.sex || p.sexo) === "MASCULINO"
+                      ? "♂ Masculino"
+                      : "♀ Femenino"}
                   </span>
                 </div>
               </td>
-              
               <td>
                 <div className="contact-cell">
                   <div className="contact-item">
                     <Mail className="contact-icon" />
-                    <span>{patient.email}</span>
+                    <span>{p.user?.email || p.email}</span>
                   </div>
                   <div className="contact-item">
                     <Phone className="contact-icon" />
-                    <span>{patient.phoneNumber}</span>
+                    <span>{p.user?.phoneNumber || p.phoneNumber}</span>
                   </div>
                 </div>
               </td>
-              
               <td>
                 <div className="action-buttons">
                   <button
-                    onClick={() => onViewPatient(patient)}
+                    onClick={() => handleView && handleView(p)}
                     className="action-btn action-btn-view"
                     title="Ver detalles"
                   >
                     <Eye className="action-icon" />
                   </button>
                   <button
-                    onClick={() => onEditPatient(patient)}
+                    onClick={() => handleEdit && handleEdit(p)}
                     className="action-btn action-btn-edit"
                     title="Editar"
                   >

@@ -1,143 +1,111 @@
-/**
- * Patient Service
- * Handles all patient-related business logic
- */
+import patientApi from "./patientApi";
 
-// Calculate patient age from birth date
+export const fetchPatients = async () => {
+  return await patientApi.get();
+};
+
+export const createPatient = async (patientData) => {
+  return await patientApi.post(patientData);
+};
+
+export const updatePatient = async (id, updatedData) => {
+  return await patientApi.put(id, updatedData);
+};
+
+// Calcular edad
 export const calculateAge = (birthDate) => {
+  if (!birthDate) return "";
   const today = new Date();
   const birth = new Date(birthDate);
   let age = today.getFullYear() - birth.getFullYear();
   const monthDiff = today.getMonth() - birth.getMonth();
-  
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate()))
     age--;
-  }
-  
   return age;
 };
 
-// Generate automatic patient record number
-export const generateRecordNumber = (existingPatients) => {
-  const year = new Date().getFullYear();
-  const nextNumber = existingPatients.length + 1;
-  return `EXP-${year}-${nextNumber.toString().padStart(3, '0')}`;
-};
-
-// Filter patients by search term and sex
 export const filterPatients = (patients, searchTerm, sexFilter) => {
-  return patients.filter(patient => {
-    const matchesSearch = 
-      patient.nombres.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      patient.primerApellido.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      patient.segundoApellido.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      patient.numeroExpediente.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      patient.email.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesSex = sexFilter === 'ALL' || patient.sexo === sexFilter;
-    
+  const term = (searchTerm || "").toLowerCase();
+  return (patients || []).filter((p) => {
+    const firstName = p.user?.names || p.nombres || "";
+    const lastName =
+      p.user?.lastname || p.primerApellido || p.segundoApellido || "";
+    const username = p.user?.username || p.usuario || "";
+    const email = p.user?.email || p.email || "";
+    const record =
+      p.recordNumber || p.numeroExpediente || p.numero_expediente || "";
+
+    const fullName = `${firstName} ${lastName}`.trim().toLowerCase();
+
+    const matchesSearch =
+      !term ||
+      fullName.includes(term) ||
+      username.toLowerCase().includes(term) ||
+      record.toLowerCase().includes(term) ||
+      email.toLowerCase().includes(term);
+
+    const rawSex = (p.user?.sex || p.sexo || "").toString();
+    const normalizeSex = (s) => {
+      const up = (s || "").toString().toUpperCase();
+      if (up === "MALE" || up === "M") return "MASCULINO";
+      if (up === "FEMALE" || up === "F") return "FEMENINO";
+      if (up === "MASCULINO" || up === "MASC") return "MASCULINO";
+      if (up === "FEMENINO" || up === "FEM") return "FEMENINO";
+      return up;
+    };
+
+    const sex = normalizeSex(rawSex);
+    const matchesSex = sexFilter === "ALL" || sex === sexFilter;
+
     return matchesSearch && matchesSex;
   });
 };
 
-// Get patient statistics
 export const getPatientStats = (patients) => {
-  return {
-    total: patients.length,
-    active: patients.filter(p => p.activo).length,
-    male: patients.filter(p => p.sexo === 'MASCULINO').length,
-    female: patients.filter(p => p.sexo === 'FEMENINO').length
+  const list = patients || [];
+  const total = list.length;
+  const active = list.filter((p) => p.activo).length;
+  const normalizeSex = (s) => {
+    const up = (s || "").toString().toUpperCase();
+    if (up === "MALE" || up === "M") return "MASCULINO";
+    if (up === "FEMALE" || up === "F") return "FEMENINO";
+    if (up === "MASCULINO" || up === "MASC") return "MASCULINO";
+    if (up === "FEMENINO" || up === "FEM") return "FEMENINO";
+    return up;
   };
+
+  const male = list.filter(
+    (p) => normalizeSex(p.user?.sex || p.sexo) === "MASCULINO"
+  ).length;
+  const female = list.filter(
+    (p) => normalizeSex(p.user?.sex || p.sexo) === "FEMENINO"
+  ).length;
+  return { total, active, male, female };
 };
 
-// Format date to Spanish locale
 export const formatDate = (dateString) => {
-  if (!dateString) return 'Sin visitas';
-  
-  const date = new Date(dateString);
-  return date.toLocaleDateString('es-MX', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  });
+  if (!dateString) return "Sin visitas";
+  return new Date(dateString).toLocaleDateString("es-MX");
 };
 
-// Format time to Spanish locale
 export const formatTime = (dateString) => {
-  if (!dateString) return '';
-  
-  const date = new Date(dateString);
-  return date.toLocaleTimeString('es-MX', {
-    hour: '2-digit',
-    minute: '2-digit'
+  if (!dateString) return "";
+  return new Date(dateString).toLocaleTimeString("es-MX", {
+    hour: "2-digit",
+    minute: "2-digit",
   });
 };
 
-// Validate patient form data
-export const validatePatientData = (patientData) => {
-  const errors = {};
-  
-  if (!patientData.nombres.trim()) {
-    errors.nombres = 'El nombre es requerido';
-  }
-  
-  if (!patientData.primerApellido.trim()) {
-    errors.primerApellido = 'El primer apellido es requerido';
-  }
-  
-  if (!patientData.fechaNacimiento) {
-    errors.fechaNacimiento = 'La fecha de nacimiento es requerida';
-  }
-  
-  if (!patientData.sexo) {
-    errors.sexo = 'El sexo es requerido';
-  }
-  
-  if (!patientData.email.trim()) {
-    errors.email = 'El email es requerido';
-  } else if (!/\S+@\S+\.\S+/.test(patientData.email)) {
-    errors.email = 'El email no es válido';
-  }
-  
-  if (!patientData.phoneNumber.trim()) {
-    errors.phoneNumber = 'El teléfono es requerido';
-  }
-  
-  if (!patientData.direccion.trim()) {
-    errors.direccion = 'La dirección es requerida';
-  }
-  
-  if (!patientData.ciudad.trim()) {
-    errors.ciudad = 'La ciudad es requerida';
-  }
-  
-  if (!patientData.estado.trim()) {
-    errors.estado = 'El estado es requerido';
-  }
-  
-  if (!patientData.codigoPostal.trim()) {
-    errors.codigoPostal = 'El código postal es requerido';
-  } else if (!/^\d{5}$/.test(patientData.codigoPostal)) {
-    errors.codigoPostal = 'El código postal debe tener 5 dígitos';
-  }
-  
-  return {
-    isValid: Object.keys(errors).length === 0,
-    errors
-  };
-};
-
-// Get empty patient form data
 export const getEmptyPatientForm = () => ({
-  nombres: '',
-  primerApellido: '',
-  segundoApellido: '',
-  email: '',
-  phoneNumber: '',
-  fechaNacimiento: '',
-  sexo: '',
-  direccion: '',
-  codigoPostal: '',
-  ciudad: '',
-  estado: ''
+  nombres: "",
+  primerApellido: "",
+  segundoApellido: "",
+  email: "",
+  phoneNumber: "",
+  fechaNacimiento: "",
+  sexo: "",
+  direccion: "",
+  codigoPostal: "",
+  ciudad: "",
+  estado: "",
 });
