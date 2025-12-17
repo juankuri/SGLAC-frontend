@@ -60,15 +60,7 @@ const PatientTable = ({
                       p.nombres ||
                       `${p.primerApellido || ""} ${p.segundoApellido || ""}`}
                   </p>
-                  <p className="patient-location">
-                    {(p.user && (p.user.address?.city || "-")) ||
-                      p.ciudad ||
-                      "-"}
-                    ,{" "}
-                    {(p.user && (p.user.address?.state || "-")) ||
-                      p.estado ||
-                      "-"}
-                  </p>
+                  
                 </div>
               </td>
               <td>
@@ -104,13 +96,13 @@ const PatientTable = ({
               </td>
               <td>
                 <div className="action-buttons">
-                  <button
+                  {/* <button
                     onClick={() => handleView && handleView(p)}
                     className="action-btn action-btn-view"
                     title="Ver detalles"
                   >
                     <Eye className="action-icon" />
-                  </button>
+                  </button> */}
                   <button
                     onClick={() => handleEdit && handleEdit(p)}
                     className="action-btn action-btn-edit"

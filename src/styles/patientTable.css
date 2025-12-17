@@ -93,6 +93,7 @@
   font-weight: 600;
   color: var(--color-text-dark);
   font-size: 0.875rem;
+  margin-left: 14px;
 }
 
 .sex-badge {

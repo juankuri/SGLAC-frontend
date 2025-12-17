@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="footer-content">
           <p className="footer-text">
-            © 2024 LabSystem Pro - Sistema de Gestión de Laboratorio Clínico
+            © 2025 LabForward - Sistema de Gestión de Laboratorio Clínico
           </p>
         </div>
       </div>

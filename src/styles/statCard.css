@@ -41,24 +41,29 @@
 }
 
 .stat-card-pending {
-  background: linear-gradient(to bottom right, #fed353, #fed353);
-  border-color: var(--color-pending-border);
+  background: linear-gradient(to bottom right, #fed353, #fff1b3);
+  border: 2px solid var(--color-pending-border);
+  padding: 16px;
 }
 
 .stat-card-pending .stat-card-title {
   color: #92400e;
+  font-weight: bold;
 }
 
 .stat-card-pending .stat-card-value {
   color: #78350f;
+  font-size: 1.5em;
 }
 
 .stat-card-pending .stat-card-icon {
   color: var(--color-pending);
+  font-size: 1.8em;
 }
 
+
 .stat-card-progress {
-  background: linear-gradient(to bottom right, #8db600, #8db600);
+  background: linear-gradient(to bottom right, #8db600, #d4ff48);
   border-color: var(--color-progress-border);
 }
 
@@ -109,7 +114,7 @@
 }
 
 .stat-card-validation {
-  background: linear-gradient(to bottom right, #fed353, #fed353);
+  background: linear-gradient(to bottom right, #feba53, #fed353);
   border-color: var(--color-validation-border);
 }
 

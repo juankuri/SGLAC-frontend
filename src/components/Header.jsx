@@ -25,7 +25,7 @@ function capitalizeFirstLetter(val) {
             <TestTube className="header-icon" />
           </div>
           <div className="header-branding">
-            <h1 className="header-title">LabSystem</h1>
+            <h1 className="header-title">LabForward</h1>
             <p className="header-subtitle">Sistema de Gestión de Laboratorio</p>
           </div>
         </div>
