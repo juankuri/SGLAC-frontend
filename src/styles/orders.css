@@ -171,3 +171,129 @@
   font-size: 1.125rem;
   color: var(--color-text-light);
 }
+
+/* ========== DROPDOWN STUDIES ========== */
+
+.dropdown-trigger {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--color-gray-300);
+  background-color: white;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dropdown-trigger:hover {
+  border-color: var(--color-primary);
+}
+
+.dropdown-icon {
+  transition: transform 0.2s ease;
+}
+
+.dropdown-icon.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
+  margin-top: 0.5rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius);
+  background-color: white;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: var(--color-gray-50);
+}
+
+.dropdown-item.selected {
+  background-color: var(--color-background-soft);
+  font-weight: 600;
+}
+
+.dropdown-item input {
+  accent-color: var(--color-primary);
+}
+
+  /* ================= PATIENT READONLY FORM ================= */
+
+.patient-info-display {
+  padding: 1.5rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius-lg);
+  background-color: #fff;
+}
+
+.patient-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1.5rem;
+}
+
+/* Campo */
+.patient-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.patient-info-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Valor con look de input */
+.patient-info-value {
+  padding: 0.55rem 0.75rem;
+  background-color: #f7f7f7;
+  border: 1px solid var(--color-gray-400);
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--color-text-dark);
+}
+
+.patient-info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.patient-info-value.expediente {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Botón X */
+.patient-info-display .btn-remove-estudio {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.selected-studies {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selected-study-item {
+  background: var(--color-gray-100);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}

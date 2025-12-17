@@ -65,16 +65,15 @@ export const mockOrders = [
 ];
 
 export const mockOrderStudies = [
-  { id: 1, orden_id: 1, estudio_id: 1, precio: 150.0, notas: "" },
-  { id: 2, orden_id: 1, estudio_id: 2, precio: 200.0, notas: "" },
+  { id: 1, orden_id: 1, estudio_id: 1, notas: "" },
+  { id: 2, orden_id: 1, estudio_id: 2, notas: "" },
   {
     id: 3,
     orden_id: 2,
     estudio_id: 3,
-    precio: 180.0,
     notas: "Verificar ayuno",
   },
-  { id: 4, orden_id: 3, estudio_id: 4, precio: 120.0, notas: "" },
+  { id: 4, orden_id: 3, estudio_id: 4, notas: "" },
 ];
 
 export const mockResults = [

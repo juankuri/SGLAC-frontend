@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { User, Mail, Phone, Calendar, MapPin, Hash, AlertCircle, Info, } from 'lucide-react'
 import { Contact } from 'lucide-react';
+import "../styles/form.css";
 import '../styles/patients.css'
 
 export default function PatientForm({ patient = {}, onSave, onCancel, isEdit = false, generatedRecordNumber }) {
@@ -124,7 +125,7 @@ export default function PatientForm({ patient = {}, onSave, onCancel, isEdit = f
 					<p className="record-label">Número de Expediente</p>
 					<p className="record-number">{generatedRecordNumber}</p>
 					<p className="record-note">
-						<Info className="info-icon" />
+						{/* <Info className="info-icon" /> */}
 						Este número se asignará automáticamente al guardar
 					</p>
 				</div>

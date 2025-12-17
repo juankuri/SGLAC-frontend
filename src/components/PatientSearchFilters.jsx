@@ -39,7 +39,6 @@ const PatientSearchFilters = ({
               <option value="MASCULINO">Masculino</option>
               <option value="FEMENINO">Femenino</option>
             </select>
-            <ChevronDown className="select-icon-right" />
           </div>
         </div>
 

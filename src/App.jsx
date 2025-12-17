@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Dashboard from "./pages/Dashboard";
 import Patients from "./pages/Patients";
 import Orders from "./pages/Orders";
+// import OrderForm from "./pages/OrderForm";
 import CaptureResults from "./pages/CaptureResults";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -18,27 +19,24 @@ import {
 import "./styles/main.css";
 
 export default function App() {
-  // ========== AUTH ==========
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [authView, setAuthView] = useState("login"); // 'login', 'signup', 'otp'
-  const [Email, setEmail] = useState("");
+  const [authView, setAuthView] = useState("login");
+  const [pendingEmail, setPendingEmail] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
 
   const [activeView, setActiveView] = useState("dashboard");
   const [selectedOrder, setSelectedOrder] = useState(null);
-  const [ordenes] = useState(mockOrders);
+  const [ordenes, setOrdenes] = useState(mockOrders);
   const [ordenesEstudio] = useState(mockOrderStudies);
   const [resultados, setResultados] = useState(mockResults);
   const [pacientes, setPacientes] = useState(mockPatients);
 
   const handleLoginSuccess = (email) => {
-    setEmail(email);
+    setPendingEmail(email);
     setAuthView("otp");
   };
 
   const handleSignupSuccess = (user) => {
-    // Accept the created user object from the Signup flow and keep it available
-    // so components like Header can receive the full user object.
     if (user) setCurrentUser(user);
     setAuthView("login");
   };
@@ -53,7 +51,7 @@ export default function App() {
     setIsAuthenticated(false);
     setCurrentUser(null);
     setActiveView("dashboard");
-    setEmail("");
+    setPendingEmail("");
     setAuthView("login");
   };
 
@@ -76,7 +74,7 @@ export default function App() {
 
         {authView === "otp" && (
           <OTPVerification
-            email={Email}
+            email={pendingEmail}
             onOTPSuccess={handleOTPSuccess}
             onBack={() => setAuthView("login")}
           />
@@ -87,7 +85,7 @@ export default function App() {
 
   return (
     <div className="app-container">
-      <Header user={currentUser} />
+      <Header user={currentUser} onLogout={handleLogout} />
 
       <Navigation activeView={activeView} setActiveView={setActiveView} />
 
@@ -108,11 +106,12 @@ export default function App() {
         {activeView === "orders" && (
           <Orders
             ordenes={ordenes}
+            pacientes={pacientes}
             setSelectedOrder={setSelectedOrder}
             setActiveView={setActiveView}
           />
         )}
-
+      
         {activeView === "capture" && (
           <CaptureResults
             ordenes={ordenes}
@@ -120,6 +119,7 @@ export default function App() {
             resultados={resultados}
             selectedOrder={selectedOrder}
             setSelectedOrder={setSelectedOrder}
+            setActiveView={setActiveView}
           />
         )}
       </main>
