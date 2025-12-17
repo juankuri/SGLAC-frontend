@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Dashboard from "./pages/Dashboard";
 import Patients from "./pages/Patients";
 import Orders from "./pages/Orders";
+// import OrderForm from "./pages/OrderForm";
 import CaptureResults from "./pages/CaptureResults";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -17,7 +18,6 @@ import {
 } from "./services/mockData";
 import patientApi from "./services/patientApi";
 import orderApi from "./services/orderApi";
-import studyApi from "./services/studyApi";
 import "./styles/main.css";
 
 export default function App() {
@@ -32,9 +32,7 @@ export default function App() {
   const [ordenesEstudio] = useState(mockOrderStudies);
   const [resultados, setResultados] = useState(mockResults);
   const [pacientes, setPacientes] = useState(mockPatients);
-  const [availableStudies, setAvailableStudies] = useState([]);
 
-  // Load patients
   React.useEffect(() => {
     const loadPatients = async () => {
       try {
@@ -55,7 +53,6 @@ export default function App() {
     }
   }, [isAuthenticated]);
 
-  // Load orders
   React.useEffect(() => {
     const loadOrders = async () => {
       try {
@@ -73,30 +70,6 @@ export default function App() {
 
     if (isAuthenticated) {
       loadOrders();
-    }
-  }, [isAuthenticated]);
-
-  // Load available studies
-  React.useEffect(() => {
-    const loadStudies = async () => {
-      try {
-        const data = await studyApi.fetchStudies();
-        if (Array.isArray(data) && data.length > 0) {
-          setAvailableStudies(data);
-        }
-      } catch (err) {
-        console.warn("Could not load studies from API:", err.message);
-        // Fallback to mock data if needed
-        setAvailableStudies([
-          { id: 1, nombre: "Glucosa", name: "Glucosa" },
-          { id: 2, nombre: "Hemoglobina", name: "Hemoglobina" },
-          { id: 3, nombre: "Colesterol", name: "Colesterol" },
-        ]);
-      }
-    };
-
-    if (isAuthenticated) {
-      loadStudies();
     }
   }, [isAuthenticated]);
 
@@ -122,17 +95,6 @@ export default function App() {
     setActiveView("dashboard");
     setPendingEmail("");
     setAuthView("login");
-  };
-
-  const refreshOrders = async () => {
-    try {
-      const data = await orderApi.getAll();
-      if (Array.isArray(data)) {
-        setOrdenes(data);
-      }
-    } catch (err) {
-      console.error("Error refreshing orders:", err);
-    }
   };
 
   if (!isAuthenticated) {
@@ -186,12 +148,9 @@ export default function App() {
         {activeView === "orders" && (
           <Orders
             ordenes={ordenes}
-            setOrdenes={setOrdenes}
             pacientes={pacientes}
-            availableStudies={availableStudies}
             setSelectedOrder={setSelectedOrder}
             setActiveView={setActiveView}
-            onRefresh={refreshOrders}
           />
         )}
 

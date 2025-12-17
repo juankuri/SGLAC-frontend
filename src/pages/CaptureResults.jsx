@@ -34,22 +34,55 @@ const CaptureResults = ({
     ? ordenesEstudio.filter((oe) => oe.orden_id === selectedOrder.id)
     : [];
 
+  const getPatientInfo = (order) => {
+    if (!order) return { name: "—", email: "" };
+    if (order.paciente) {
+      const p = order.paciente;
+      const name = `${p.nombre || ""} ${p.apellido || ""}`.trim();
+      return { name: name || "—", email: p.email || "" };
+    }
+    if (order.patient) {
+      const p = order.patient;
+      let name = "";
+      if (p.fullName) name = p.fullName;
+      else if (p.user)
+        name = `${p.user.names || ""} ${p.user.lastname || ""}`.trim();
+      const email = p.user?.email || p.email || "";
+      return { name: name || "—", email };
+    }
+    return { name: "—", email: "" };
+  };
+
   // Initialize results when order is selected
   useEffect(() => {
     if (selectedOrder) {
       const initialResults = ordenesParaCaptura.map((ordenEstudio) => {
-        const estudio = selectedOrder.estudios.find(
-          (e) => e.id === ordenEstudio.estudio_id
-        );
+        // Support legacy 'estudios' array or backend 'studies' array
+        const estudio =
+          (selectedOrder.estudios &&
+            selectedOrder.estudios.find(
+              (e) => e.id === ordenEstudio.estudio_id
+            )) ||
+          (selectedOrder.studies &&
+            selectedOrder.studies.find(
+              (s) =>
+                s.id === ordenEstudio.estudio_id ||
+                (s.study && s.study.id === ordenEstudio.estudio_id)
+            )) ||
+          null;
+
         const existingResult = resultados.find(
           (r) => r.orden_estudio_id === ordenEstudio.id
         );
+
+        const parametroName =
+          estudio?.nombre || estudio?.study?.name || estudio?.name || "";
 
         return (
           existingResult || {
             id: null,
             orden_estudio_id: ordenEstudio.id,
-            parametro: estudio?.nombre || "",
+            parametro: parametroName,
             valor: "",
             unidad: "mg/dL",
             valor_ref_min: 70,
@@ -143,7 +176,7 @@ const CaptureResults = ({
     }
 
     setEmailData({
-      to: selectedOrder.paciente.email || "",
+      to: getPatientInfo(selectedOrder).email || "",
       subject: `Resultados de Laboratorio - Orden #${selectedOrder.id
         .toString()
         .padStart(5, "0")}`,
@@ -200,7 +233,7 @@ const CaptureResults = ({
             <h2 className="page-title">Captura de Resultados</h2>
             <p className="capture-subtitle">
               Orden #{selectedOrder.id.toString().padStart(5, "0")} -{" "}
-              {selectedOrder.paciente.nombre} {selectedOrder.paciente.apellido}
+              {getPatientInfo(selectedOrder).name}
             </p>
           </div>
         </div>
