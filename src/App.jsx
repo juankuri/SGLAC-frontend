@@ -149,6 +149,7 @@ export default function App() {
           <Orders
             ordenes={ordenes}
             pacientes={pacientes}
+            currentUser={currentUser}
             setSelectedOrder={setSelectedOrder}
             setActiveView={setActiveView}
           />

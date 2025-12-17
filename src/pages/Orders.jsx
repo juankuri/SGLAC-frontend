@@ -16,6 +16,7 @@ const Orders = ({
   setSelectedOrder,
   setActiveView,
   onRefresh,
+  currentUser,
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("ALL");
@@ -25,6 +26,16 @@ const Orders = ({
   const [error, setError] = useState(null);
 
   const filteredOrders = filterOrders(ordenes, searchTerm, filterStatus);
+
+  const formatDate = (d) => {
+    if (!d) return "";
+    if (typeof d === "string" && d.includes("T")) return d.split("T")[0];
+    try {
+      const dt = new Date(d);
+      if (!isNaN(dt.getTime())) return dt.toISOString().split("T")[0];
+    } catch (e) {}
+    return String(d);
+  };
 
   const handleOrderClick = (order) => {
     (async () => {
@@ -74,16 +85,18 @@ const Orders = ({
           )
         );
       } else {
-        const currentLabTechId = 1;
+        // Use the logged-in user as the lab technician if available
+        const labTechId = currentUser?.id;
 
-        const newOrder = await orderApi.create(
-          {
-            pacienteId: formData.pacienteId,
-            estudios: formData.estudios,
-            notas: formData.notas,
-          },
-          currentLabTechId
-        );
+        const payload = {
+          pacienteId: formData.pacienteId,
+          estudios: formData.estudios,
+          notas: formData.notas,
+        };
+
+        if (labTechId) payload._labTechId = labTechId;
+
+        const newOrder = await orderApi.create(payload);
 
         setOrdenes([...ordenes, newOrder]);
       }
@@ -205,8 +218,9 @@ const Orders = ({
             }
           }
 
-          const dateStr =
-            order.fecha || order.requestDateTime || order.requestDate || "";
+          const dateStr = formatDate(
+            order.fecha || order.requestDateTime || order.requestDate || ""
+          );
 
           const studiesCount =
             (order.estudios && order.estudios.length) ||

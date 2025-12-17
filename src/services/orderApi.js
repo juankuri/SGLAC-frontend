@@ -10,16 +10,16 @@ const normalizeStudy = (study) => {
   return {
     ...study,
     nombre: study.name || study.nombre, // Map name -> nombre
-    name: study.name || study.nombre,   // Keep name too
+    name: study.name || study.nombre, // Keep name too
   };
 };
 
 const normalizeOrder = (order) => {
   if (!order) return order;
-  
+
   // Normalize studies array
   if (order.studies && Array.isArray(order.studies)) {
-    order.studies = order.studies.map(s => {
+    order.studies = order.studies.map((s) => {
       // Backend returns { study: { id, name } }
       if (s.study) {
         return normalizeStudy(s.study);
@@ -27,7 +27,7 @@ const normalizeOrder = (order) => {
       return normalizeStudy(s);
     });
   }
-  
+
   return order;
 };
 
@@ -36,14 +36,15 @@ export const createOrder = async (orderDTO) => {
 
   // Map Spanish keys to English
   if (!orderDTO.patientId && (orderDTO.pacienteId || orderDTO.paciente)) {
-    const patientId = orderDTO.pacienteId || (orderDTO.paciente && orderDTO.paciente.id);
+    const patientId =
+      orderDTO.pacienteId || (orderDTO.paciente && orderDTO.paciente.id);
     payload = { ...payload, patientId };
   }
 
   if (!payload.labTechnicianId) {
     if (orderDTO._labTechId) payload.labTechnicianId = orderDTO._labTechId;
-    else if (orderDTO.labTechnicianId) payload.labTechnicianId = orderDTO.labTechnicianId;
-    else payload.labTechnicianId = 1;
+    else if (orderDTO.labTechnicianId)
+      payload.labTechnicianId = orderDTO.labTechnicianId;
   }
 
   if (!payload.notes && (orderDTO.notas || orderDTO.note)) {

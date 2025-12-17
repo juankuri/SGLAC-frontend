@@ -26,9 +26,19 @@ const OrderCard = ({ order, onClick }) => {
     order?.numero_orden ||
     order?.recordNumber ||
     (order?.id ? `#${String(order.id).padStart(5, "0")}` : "—");
+  const formatDate = (d) => {
+    if (!d) return "";
+    if (typeof d === "string" && d.includes("T")) return d.split("T")[0];
+    try {
+      const dt = new Date(d);
+      if (!isNaN(dt.getTime())) return dt.toISOString().split("T")[0];
+    } catch (e) {}
+    return String(d);
+  };
 
-  const dateStr =
-    order?.fecha || order?.requestDateTime || order?.requestDate || "";
+  const dateStr = formatDate(
+    order?.fecha || order?.requestDateTime || order?.requestDate || ""
+  );
 
   const status =
     order?.estado_orden || order?.status || order?.estado || "UNKNOWN";
