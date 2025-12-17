@@ -4,162 +4,145 @@ import StatusBadge from "../components/StatusBadge";
 import SearchFilters from "../components/SearchFilters";
 import OrderForm from "../components/OrderForm";
 import { filterOrders } from "../services/orderService";
+import orderApi from "../services/orderApi";
 import "../styles/main.css";
 import "../styles/orders.css";
 
 const Orders = ({
   ordenes,
-  pacientes,
   setOrdenes,
+  pacientes,
+  availableStudies,
   setSelectedOrder,
   setActiveView,
+  onRefresh,
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [showForm, setShowForm] = useState(false);
   const [editingOrder, setEditingOrder] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState(null);
 
   const filteredOrders = filterOrders(ordenes, searchTerm, filterStatus);
 
-  // Datos de estudios disponibles (deberías moverlos a mockData.js o services)
-  const availableStudies = [
-    {
-      id: 1,
-      nombre: "Biometría Hemática Completa",
-      descripcion: "Conteo completo de células sanguíneas",
-    },
-    {
-      id: 2,
-      nombre: "Química Sanguínea 6 Elementos",
-      descripcion: "Glucosa, Urea, Creatinina, etc.",
-    },
-    {
-      id: 3,
-      nombre: "Perfil de Lípidos",
-      descripcion: "Colesterol Total, HDL, LDL, Triglicéridos",
-    },
-    {
-      id: 4,
-      nombre: "Examen General de Orina",
-      descripcion: "Análisis físico, químico y microscópico",
-    },
-    {
-      id: 5,
-      nombre: "Pruebas de Función Hepática",
-      descripcion: "TGO, TGP, Bilirrubinas, etc.",
-    },
-    {
-      id: 6,
-      nombre: "Hormona Tiroidea (TSH)",
-      descripcion: "Evaluación de función tiroidea",
-    },
-    {
-      id: 7,
-      nombre: "Antígeno Prostático Específico (PSA)",
-      descripcion: "Marcador tumoral prostático",
-    },
-    {
-      id: 8,
-      nombre: "Hemoglobina Glicosilada (HbA1c)",
-      descripcion: "Control de diabetes",
-    },
-  ];
-
-  // Generar número de orden automático
-  const generateOrderNumber = () => {
-    const maxNumber = ordenes.reduce((max, order) => {
-      const num = parseInt(
-        order.numero_orden?.split("-")[1] || order.id || "0"
-      );
-      return num > max ? num : max;
-    }, 0);
-    return `ORD-${String(maxNumber + 1).padStart(3, "0")}`;
-  };
-
   const handleOrderClick = (order) => {
-    setSelectedOrder(order);
-    setActiveView("capture");
+    (async () => {
+      try {
+        const full = await orderApi.getOrderById(order.id);
+        setSelectedOrder(full || order);
+      } catch (err) {
+        console.warn(
+          "Could not fetch order details, using list item:",
+          err.message
+        );
+        setSelectedOrder(order);
+      } finally {
+        setActiveView("capture");
+      }
+    })();
   };
 
   const handleCreateOrder = () => {
     setEditingOrder(null);
     setShowForm(true);
+    setError(null);
   };
 
   const handleEditOrder = (order) => {
     setEditingOrder(order);
     setShowForm(true);
+    setError(null);
   };
 
-  const handleSaveOrder = (formData) => {
-    if (editingOrder) {
-      // Editar orden existente
-      const updatedOrders = ordenes.map((order) =>
-        order.id === editingOrder.id
-          ? {
-              ...order,
-              pacienteId: formData.pacienteId,
-              estudios: formData.estudios,
-              notas: formData.notas,
-              fecha_modificacion: new Date().toISOString(),
-            }
-          : order
-      );
-      setOrdenes(updatedOrders);
-    } else {
-      // Crear nueva orden
-      const paciente = pacientes.find((p) => p.id === formData.pacienteId);
+  const handleSaveOrder = async (formData) => {
+    setIsSubmitting(true);
+    setError(null);
 
-      const newOrder = {
-        id: ordenes.length + 1,
-        numero_orden: generateOrderNumber(),
-        pacienteId: formData.pacienteId,
-        paciente: {
-          nombre: paciente?.nombres || "",
-          apellido: `${paciente?.primerApellido || ""} ${
-            paciente?.segundoApellido || ""
-          }`.trim(),
-        },
-        estudios: formData.estudios.map((studyId) => {
-          const study = availableStudies.find((s) => s.id === studyId);
-          return {
-            id: studyId,
-            nombre: study?.nombre || "",
-          };
-        }),
-        notas: formData.notas || "",
-        estado_orden: "PENDIENTE",
-        fecha: new Date().toLocaleDateString("es-MX"),
-        fecha_creacion: new Date().toISOString(),
-        fecha_modificacion: new Date().toISOString(),
-      };
+    try {
+      if (editingOrder) {
+        const updatedOrder = await orderApi.update(editingOrder.id, {
+          ...formData,
+          patientId: formData.pacienteId,
+          studies: formData.estudios,
+          notes: formData.notas,
+        });
 
-      setOrdenes([...ordenes, newOrder]);
+        setOrdenes(
+          ordenes.map((order) =>
+            order.id === editingOrder.id ? updatedOrder : order
+          )
+        );
+      } else {
+        const currentLabTechId = 1;
+
+        const newOrder = await orderApi.create(
+          {
+            pacienteId: formData.pacienteId,
+            estudios: formData.estudios,
+            notas: formData.notas,
+          },
+          currentLabTechId
+        );
+
+        setOrdenes([...ordenes, newOrder]);
+      }
+
+      setShowForm(false);
+      setEditingOrder(null);
+
+      if (onRefresh) {
+        await onRefresh();
+      }
+    } catch (err) {
+      console.error("Error saving order:", err);
+      setError(err.message || "Error al guardar la orden");
+      setIsSubmitting(false);
+    } finally {
+      if (!error) {
+        setIsSubmitting(false);
+      }
     }
-
-    setShowForm(false);
-    setEditingOrder(null);
   };
 
   const handleCancelForm = () => {
     setShowForm(false);
     setEditingOrder(null);
+    setError(null);
   };
 
-  // Si está mostrando el formulario, renderizar solo el formulario
+  // Show form
   if (showForm) {
     return (
-      <OrderForm
-        order={editingOrder}
-        patients={pacientes}
-        availableStudies={availableStudies}
-        onSave={handleSaveOrder}
-        onCancel={handleCancelForm}
-        isEdit={!!editingOrder}
-        generatedOrderNumber={
-          editingOrder ? editingOrder.numero_orden : generateOrderNumber()
-        }
-      />
+      <>
+        {error && (
+          <div
+            style={{
+              padding: "12px",
+              marginBottom: "20px",
+              backgroundColor: "#fee",
+              color: "#c33",
+              borderRadius: "4px",
+            }}
+          >
+            {error}
+          </div>
+        )}
+        <OrderForm
+          order={editingOrder}
+          patients={pacientes}
+          availableStudies={availableStudies}
+          onSave={handleSaveOrder}
+          onCancel={handleCancelForm}
+          isEdit={!!editingOrder}
+          isSubmitting={isSubmitting}
+          generatedOrderNumber={
+            editingOrder
+              ? editingOrder.numero_orden
+              : `ORD-${String((ordenes.length || 0) + 1).padStart(5, "0")}`
+          }
+        />
+      </>
     );
   }
 
@@ -174,6 +157,21 @@ const Orders = ({
         </button>
       </div>
 
+      {/* Error message */}
+      {error && (
+        <div
+          style={{
+            padding: "12px",
+            marginBottom: "20px",
+            backgroundColor: "#fee",
+            color: "#c33",
+            borderRadius: "4px",
+          }}
+        >
+          {error}
+        </div>
+      )}
+
       {/* Filters */}
       <SearchFilters
         searchTerm={searchTerm}
@@ -184,58 +182,84 @@ const Orders = ({
 
       {/* Orders Grid */}
       <div className="orders-grid">
-        {filteredOrders.map((order) => (
-          <div
-            key={order.id}
-            onClick={() => handleOrderClick(order)}
-            className="order-card"
-          >
-            {/* Header */}
-            <div className="order-card-header">
-              <div className="order-card-title-row">
-                <FileText className="order-card-icon" />
-                <h3 className="order-card-title">
-                  Orden #{order.id.toString().padStart(5, "0")}
-                </h3>
-              </div>
-              <StatusBadge status={order.estado_orden} />
-            </div>
+        {filteredOrders.map((order) => {
+          const title =
+            order.numero_orden ||
+            order.recordNumber ||
+            (order.id
+              ? `Orden #${String(order.id).padStart(5, "0")}`
+              : "Orden");
+          const status =
+            order.estado_orden || order.status || order.estado || "UNKNOWN";
 
-            {/* Patient Info */}
-            <div className="order-card-section">
-              <div className="order-card-info-row">
-                <User className="info-icon-small" />
-                <div>
-                  <p className="order-card-label">Paciente</p>
-                  <p className="order-card-value">
-                    {order.paciente.nombre} {order.paciente.apellido}
-                  </p>
+          let patientName = "—";
+          if (order.paciente) {
+            patientName = `${order.paciente.nombre || ""} ${
+              order.paciente.apellido || ""
+            }`.trim();
+          } else if (order.patient) {
+            if (order.patient.fullName) patientName = order.patient.fullName;
+            else if (order.patient.user) {
+              const u = order.patient.user;
+              patientName = `${u.names || ""} ${u.lastname || ""}`.trim();
+            }
+          }
+
+          const dateStr =
+            order.fecha || order.requestDateTime || order.requestDate || "";
+
+          const studiesCount =
+            (order.estudios && order.estudios.length) ||
+            (order.studies && order.studies.length) ||
+            0;
+
+          return (
+            <div
+              key={order.id}
+              onClick={() => handleOrderClick(order)}
+              className="order-card"
+            >
+              {/* Header */}
+              <div className="order-card-header">
+                <div className="order-card-title-row">
+                  <FileText className="order-card-icon" />
+                  <h3 className="order-card-title">{title}</h3>
+                </div>
+                <StatusBadge status={status} />
+              </div>
+
+              {/* Patient Info */}
+              <div className="order-card-section">
+                <div className="order-card-info-row">
+                  <User className="info-icon-small" />
+                  <div>
+                    <p className="order-card-label">Paciente</p>
+                    <p className="order-card-value">{patientName}</p>
+                  </div>
+                </div>
+
+                <div className="order-card-info-row">
+                  <Calendar className="info-icon-small" />
+                  <div>
+                    <p className="order-card-label">Fecha</p>
+                    <p className="order-card-value">{dateStr}</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="order-card-info-row">
-                <Calendar className="info-icon-small" />
-                <div>
-                  <p className="order-card-label">Fecha</p>
-                  <p className="order-card-value">{order.fecha}</p>
+              {/* Studies Count */}
+              <div className="order-card-footer">
+                <div className="studies-count">
+                  <span className="studies-count-badge">{studiesCount}</span>
+                  <span className="studies-count-label">
+                    {studiesCount === 1 ? "Estudio" : "Estudios"}
+                  </span>
                 </div>
+                <span className="order-card-link">Ver detalles →</span>
               </div>
             </div>
-
-            {/* Studies Count */}
-            <div className="order-card-footer">
-              <div className="studies-count">
-                <span className="studies-count-badge">
-                  {order.estudios.length}
-                </span>
-                <span className="studies-count-label">
-                  {order.estudios.length === 1 ? "Estudio" : "Estudios"}
-                </span>
-              </div>
-              <span className="order-card-link">Ver detalles →</span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
 
         {filteredOrders.length === 0 && (
           <div className="empty-state">

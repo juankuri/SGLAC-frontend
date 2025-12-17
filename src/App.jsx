@@ -16,6 +16,8 @@ import {
   mockResults,
   mockPatients,
 } from "./services/mockData";
+import patientApi from "./services/patientApi";
+import orderApi from "./services/orderApi";
 import "./styles/main.css";
 
 export default function App() {
@@ -30,6 +32,46 @@ export default function App() {
   const [ordenesEstudio] = useState(mockOrderStudies);
   const [resultados, setResultados] = useState(mockResults);
   const [pacientes, setPacientes] = useState(mockPatients);
+
+  React.useEffect(() => {
+    const loadPatients = async () => {
+      try {
+        const data = await patientApi.get();
+        if (Array.isArray(data) && data.length > 0) {
+          setPacientes(data);
+        }
+      } catch (err) {
+        console.warn(
+          "Could not load patients from API, using mock data:",
+          err.message
+        );
+      }
+    };
+
+    if (isAuthenticated) {
+      loadPatients();
+    }
+  }, [isAuthenticated]);
+
+  React.useEffect(() => {
+    const loadOrders = async () => {
+      try {
+        const data = await orderApi.getAll();
+        if (Array.isArray(data) && data.length > 0) {
+          setOrdenes(data);
+        }
+      } catch (err) {
+        console.warn(
+          "Could not load orders from API, using mock data:",
+          err.message
+        );
+      }
+    };
+
+    if (isAuthenticated) {
+      loadOrders();
+    }
+  }, [isAuthenticated]);
 
   const handleLoginSuccess = (email) => {
     setPendingEmail(email);
@@ -111,7 +153,7 @@ export default function App() {
             setActiveView={setActiveView}
           />
         )}
-      
+
         {activeView === "capture" && (
           <CaptureResults
             ordenes={ordenes}

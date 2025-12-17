@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
   FileText,
-  Filter,
   User,
   AlertCircle,
   CheckCircle,
@@ -17,10 +16,11 @@ export default function OrderForm({
   onSave,
   onCancel,
   isEdit = false,
+  isSubmitting = false,
   generatedOrderNumber,
 }) {
   const [form, setForm] = useState({
-    patientId: "",
+    pacienteId: "",
     estudios: [],
     notas: "",
   });
@@ -34,20 +34,24 @@ export default function OrderForm({
   const [openStudies, setOpenStudies] = useState(false);
 
   useEffect(() => {
-    if (order?.patientId) {
-      setForm((prev) => ({ ...prev, ...order }));
-      setSelectedPatient(patients.find((p) => p.id === order.patientId));
+    if (order?.pacienteId) {
+      setForm({
+        pacienteId: order.pacienteId,
+        estudios: order.estudios?.map(e => e.id) || [],
+        notas: order.notas || "",
+      });
+      setSelectedPatient(patients.find((p) => p.id === order.pacienteId));
     }
   }, [order, patients]);
 
   const filteredPatients = patients.filter((p) =>
-    `${p.nombres} ${p.primerApellido} ${p.segundoApellido} ${p.numero_expediente}`
+    `${p.nombres} ${p.primerApellido} ${p.segundoApellido} ${p.numero_expediente || p.numeroExpediente}`
       .toLowerCase()
       .includes(patientSearch.toLowerCase())
   );
 
   const validateField = (name, value) => {
-    if (name === "patientId" && !value) return "Debe seleccionar un paciente";
+    if (name === "pacienteId" && !value) return "Debe seleccionar un paciente";
     if (name === "estudios" && value.length === 0)
       return "Debe seleccionar al menos un estudio";
     return "";
@@ -55,9 +59,10 @@ export default function OrderForm({
 
   const handlePatientSelect = (patient) => {
     setSelectedPatient(patient);
-    setForm((prev) => ({ ...prev, patientId: patient.id }));
+    setForm((prev) => ({ ...prev, pacienteId: patient.id }));
     setPatientSearch("");
     setShowPatientDropdown(false);
+    setErrors((prev) => ({ ...prev, pacienteId: "" }));
   };
 
   const handleStudyToggle = (id) => {
@@ -66,27 +71,31 @@ export default function OrderForm({
       : [...form.estudios, id];
 
     setForm((prev) => ({ ...prev, estudios: updated }));
+    setErrors((prev) => ({ ...prev, estudios: "" }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Validate
     const errs = {};
-    ["patientId", "estudios"].forEach((field) => {
+    ["pacienteId", "estudios"].forEach((field) => {
       const err = validateField(field, form[field]);
       if (err) errs[field] = err;
     });
 
     if (Object.keys(errs).length) {
       setErrors(errs);
-      setTouched({ patientId: true, estudios: true });
+      setTouched({ pacienteId: true, estudios: true });
       return;
     }
 
     setShowSuccess(true);
+
+    await onSave(form);
+
     setTimeout(() => {
       setShowSuccess(false);
-      onSave(form);
     }, 800);
   };
 
@@ -110,7 +119,7 @@ export default function OrderForm({
           </div>
         )}
 
-        {/* ================= PACIENTE ================= */}
+        {/* PACIENTE */}
         <div className="form-section">
           <h3 className="section-title">
             <User className="section-icon" />
@@ -125,7 +134,7 @@ export default function OrderForm({
 
               <input
                 className={`input ${
-                  errors.patientId && touched.patientId ? "input-error" : ""
+                  errors.pacienteId && touched.pacienteId ? "input-error" : ""
                 }`}
                 value={patientSearch}
                 onChange={(e) => {
@@ -133,6 +142,7 @@ export default function OrderForm({
                   setShowPatientDropdown(true);
                 }}
                 placeholder="Nombre o expediente..."
+                disabled={isSubmitting}
               />
 
               {showPatientDropdown && patientSearch && (
@@ -148,7 +158,7 @@ export default function OrderForm({
                           <p className="estudio-nombre">
                             {p.nombres} {p.primerApellido}
                           </p>
-                          <small>{p.numero_expediente}</small>
+                          <small>{p.numero_expediente || p.numeroExpediente}</small>
                         </div>
                       </div>
                     ))
@@ -160,10 +170,10 @@ export default function OrderForm({
                 </div>
               )}
 
-              {errors.patientId && touched.patientId && (
+              {errors.pacienteId && touched.pacienteId && (
                 <span className="error-message">
                   <AlertCircle className="error-icon" />
-                  {errors.patientId}
+                  {errors.pacienteId}
                 </span>
               )}
             </div>
@@ -173,6 +183,7 @@ export default function OrderForm({
                 type="button"
                 className="btn-remove-estudio"
                 onClick={() => setSelectedPatient(null)}
+                disabled={isSubmitting}
               >
                 <X />
               </button>
@@ -211,7 +222,7 @@ export default function OrderForm({
                 <div className="patient-info-item full-width">
                   <p className="patient-info-label">Número de expediente</p>
                   <p className="patient-info-value expediente">
-                    {selectedPatient.numero_expediente}
+                    {selectedPatient.numero_expediente || selectedPatient.numeroExpediente}
                   </p>
                 </div>
               </div>
@@ -219,7 +230,7 @@ export default function OrderForm({
           )}
         </div>
 
-        {/* ================= ESTUDIOS ================= */}
+        {/* ESTUDIOS */}
         <div className="form-section">
           <h3 className="section-title">
             <FileText className="section-icon" />
@@ -227,30 +238,28 @@ export default function OrderForm({
           </h3>
 
           <div className="form-field">
-            {/* Trigger */}
             <button
               type="button"
               className="dropdown-trigger select"
               onClick={() => setOpenStudies(!openStudies)}
+              disabled={isSubmitting}
             >
-              estudios seleccionados
+              {form.estudios.length} estudios seleccionados
             </button>
 
-            {/* Lista de estudios seleccionados */}
             {form.estudios.length > 0 && (
               <div className="selected-studies">
                 {form.estudios.map((id) => {
                   const study = availableStudies.find((s) => s.id === id);
                   return (
                     <div key={id} className="selected-study-item">
-                      {study?.nombre}
+                      {study?.nombre || study?.name || `Estudio ${id}`}
                     </div>
                   );
                 })}
               </div>
             )}
 
-            {/* Dropdown */}
             {openStudies && (
               <div className="dropdown-list">
                 {availableStudies.map((study) => {
@@ -267,8 +276,9 @@ export default function OrderForm({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => handleStudyToggle(study.id)}
+                        disabled={isSubmitting}
                       />
-                      <span>{study.nombre}</span>
+                      <span>{study.nombre || study.name}</span>
                     </label>
                   );
                 })}
@@ -284,7 +294,7 @@ export default function OrderForm({
           </div>
         </div>
 
-        {/* ================= NOTAS ================= */}
+        {/* NOTAS */}
         <div className="form-section">
           <h3 className="section-title">
             <FileText className="section-icon" />
@@ -299,6 +309,7 @@ export default function OrderForm({
               setForm((prev) => ({ ...prev, notas: e.target.value }))
             }
             placeholder="Observaciones adicionales…"
+            disabled={isSubmitting}
           />
         </div>
 
@@ -310,11 +321,20 @@ export default function OrderForm({
         )}
 
         <div className="form-actions">
-          <button type="button" className="btn btn-gray" onClick={onCancel}>
+          <button 
+            type="button" 
+            className="btn btn-gray" 
+            onClick={onCancel}
+            disabled={isSubmitting}
+          >
             Cancelar
           </button>
-          <button type="submit" className="btn btn-primary">
-            {isEdit ? "Guardar Cambios" : "Crear Orden"}
+          <button 
+            type="submit" 
+            className="btn btn-primary"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Guardando...' : (isEdit ? "Guardar Cambios" : "Crear Orden")}
           </button>
         </div>
 

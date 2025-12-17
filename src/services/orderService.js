@@ -22,18 +22,34 @@ export const getOrderStats = (orders, results) => {
  * @returns {Array} Filtered orders
  */
 export const filterOrders = (orders, searchTerm, filterStatus) => {
-  return orders.filter((order) => {
-    const matchesSearch =
-      order.paciente.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.paciente.apellido
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase()) ||
-      order.paciente.numero_expediente
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
+  const term = (searchTerm || "").toString().toLowerCase();
 
-    const matchesFilter =
-      filterStatus === "ALL" || order.estado_orden === filterStatus;
+  return orders.filter((order) => {
+    let patientName = "";
+    let patientRecord = "";
+
+    if (order.paciente) {
+      patientName = `${order.paciente.nombre || ""} ${
+        order.paciente.apellido || ""
+      }`.trim();
+      patientRecord =
+        order.paciente.numero_expediente || order.paciente.recordNumber || "";
+    } else if (order.patient) {
+      if (order.patient.fullName) patientName = order.patient.fullName;
+      else if (order.patient.user) {
+        const u = order.patient.user;
+        patientName = `${u.names || ""} ${u.lastname || ""}`.trim();
+      }
+      patientRecord =
+        order.patient.recordNumber || order.patient.record_number || "";
+    }
+
+    const inName = patientName.toLowerCase().includes(term);
+    const inRecord = patientRecord.toLowerCase().includes(term);
+    const matchesSearch = term === "" || inName || inRecord;
+
+    const status = order.estado_orden || order.status || order.estado || "";
+    const matchesFilter = filterStatus === "ALL" || status === filterStatus;
 
     return matchesSearch && matchesFilter;
   });
@@ -50,7 +66,6 @@ export const getOrderById = (orders, orderId) => {
 };
 
 /**
- * Check if a result value is within normal range
  * @param {number|string} value - Result value
  * @param {number} min - Minimum reference value
  * @param {number} max - Maximum reference value
